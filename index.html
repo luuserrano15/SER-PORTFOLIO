@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es" x-data="portfolio()" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lucía Serrano — Diseñadora gráfica especializada en identidad visual, packaging y diseño editorial.">
+<meta name="keywords" content="diseñadora gráfica, identidad visual, packaging, diseño editorial, ilustración, portfolio">
+<meta name="author" content="Lucía Serrano">
+<meta property="og:title" content="Lucía Serrano — Diseño de identidad visual">
+<meta property="og:description" content="Portfolio de identidad, packaging, editorial e ilustración de Lucía Serrano.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="fotos/logo-ser.png">
+<meta property="og:image:alt" content="Logotipo de SER — Lucía Serrano">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lucía Serrano — Diseño de identidad visual">
+<meta name="twitter:description" content="Portfolio de identidad, packaging, editorial e ilustración de Lucía Serrano.">
+<meta name="twitter:image" content="fotos/logo-ser.png">
+<meta name="theme-color" content="#f56758">
+<link rel="icon" href="fotos/isotipo-ser.png" type="image/png">
+<title>SER — Portfolio de Lucía Serrano</title>
+
+<script src="assets/tailwindcss.js"></script>
+<script defer src="assets/alpine.min.js"></script>
+<link href="assets/fonts.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/ser.css">
+
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      fontFamily: { display: ['Playfair Display','sans-serif'], body: ['Poppins','sans-serif'] },
+      colors: { accent: '#F56758', 'accent-light': '#FF8A77' }
+    }
+  }
+}
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{font-family:'Poppins',sans-serif}
+h1,h2,h3,h4,h5,h6{font-family:'Playfair Display',sans-serif}
+body{transition:background-color .3s,color .3s}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#F56758;border-radius:99px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s cubic-bezier(.4,0,.2,1),transform .6s cubic-bezier(.4,0,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+.nl{position:relative}
+.nl::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:1.5px;background:currentColor;transition:width .22s cubic-bezier(.4,0,.2,1)}
+.nl:hover::after,.nl.on::after{width:100%}
+.nl.on{font-weight:500}
+.shimmer{position:relative;overflow:hidden}
+.shimmer::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:rgba(255,255,255,.18);transform:skewX(-20deg);transition:left .4s cubic-bezier(.4,0,.2,1)}
+.shimmer:hover::after{left:160%}
+.pf{overflow:hidden;background:#d4d4d8}
+.pf img{width:100%;height:100%;object-fit:cover;display:block}
+.stag{transition:border-color .18s}
+
+[x-cloak]{display:none!important}
+</style>
+</head>
+
+<body class="bg-[#fff8f4] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
+
+
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  :class="headerCompact?'bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md shadow-sm shadow-black/5':''">
+  <nav class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between" aria-label="Navegación principal">
+
+    <a href="#hero" class="font-display font-bold text-xl tracking-tight relative z-10">
+      <img src="fotos/isotipo-ser.png" alt="SER" class="brand-isotype">
+    </a>
+
+    <ul class="hidden md:flex items-center gap-8 text-sm" role="list">
+      <li><a href="#services" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="currentSection==='services'?'on !text-zinc-900 dark:!text-white':''">Servicios</a></li>
+      <li><a href="#work"     class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="currentSection==='work'?'on !text-zinc-900 dark:!text-white':''">Proyectos</a></li>
+      <li><a href="#about"   class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="currentSection==='about'?'on !text-zinc-900 dark:!text-white':''">Sobre mí</a></li>
+      <li><a href="#proceso" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="currentSection==='proceso'?'on !text-zinc-900 dark:!text-white':''">Proceso</a></li>
+      <li><a href="#contact" class="nl text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors" :class="currentSection==='contact'?'on !text-zinc-900 dark:!text-white':''">Contacto</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a href="#contact" class="hidden md:inline-flex items-center gap-2 shimmer bg-accent text-white text-sm font-medium px-5 py-2 rounded-full hover:bg-accent-light transition-colors">
+        Hablemos <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+      </a>
+
+      <button @click="menuOpen=!menuOpen" class="md:hidden w-9 h-9 flex items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800" :aria-expanded="menuOpen" aria-label="Abrir menú">
+        <svg x-show="!menuOpen" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg x-show="menuOpen" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  
+  <div x-show="menuOpen" x-cloak
+    x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 -translate-y-2"
+    class="md:hidden bg-white dark:bg-zinc-950 border-t border-zinc-100 dark:border-zinc-900">
+    <ul class="flex flex-col px-6 py-5 gap-4 text-sm font-medium" role="list">
+      <li><a href="#services" @click="menuOpen=false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Servicios</a></li>
+      <li><a href="#work" @click="menuOpen=false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Proyectos</a></li>
+      <li><a href="#about" @click="menuOpen=false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Sobre mí</a></li>
+      <li><a href="#proceso" @click="menuOpen=false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Proceso</a></li>
+      <li><a href="#contact" @click="menuOpen=false" class="block text-zinc-700 dark:text-zinc-300 hover:text-accent transition-colors">Contacto</a></li>
+      <li class="pt-2 border-t border-zinc-100 dark:border-zinc-900">
+        <a href="#contact" @click="menuOpen=false" class="inline-flex shimmer bg-accent text-white font-medium text-sm px-5 py-2.5 rounded-full">Hablemos →</a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+
+<section id="hero" class="relative min-h-screen flex items-center pt-16 overflow-hidden">
+  <div class="absolute top-1/4 right-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute bottom-1/4 left-0 w-64 h-64 bg-zinc-200/50 dark:bg-zinc-800/30 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+
+  <div class="relative z-10 max-w-6xl mx-auto px-6 py-24 w-full">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+
+      <div>
+        <p class="reveal text-sm font-medium tracking-widest uppercase mb-4">Portfolio creativo · Lucía Serrano</p>
+        <h1 class="reveal d1 hero-title font-display font-bold text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-zinc-900 dark:text-white mb-6">
+          <span class="block">Comunicar</span>
+          <span class="type-italic block font-medium">desde la</span>
+          <span class="block hero-title-last">identidad.</span>
+        </h1>
+        <p class="reveal d2 text-lg md:text-xl text-zinc-500 dark:text-zinc-400 font-light leading-relaxed max-w-md mb-10">
+          Soy <strong class="font-medium text-zinc-700 dark:text-zinc-300">Lucía Serrano</strong>, diseñadora gráfica. En SER trabajo identidad, editorial, packaging e ilustración.
+        </p>
+        <div class="reveal d3 flex flex-wrap gap-4">
+          <a href="#work" class="shimmer inline-flex items-center gap-2 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-700 dark:hover:bg-zinc-200 transition-colors text-sm">
+            Ver proyectos
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </a>
+          <a href="#contact" class="inline-flex items-center gap-2 border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 font-medium px-7 py-3.5 rounded-full hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors text-sm">Contacta conmigo</a>
+        </div>
+        <div class="reveal d4 flex gap-8 mt-14 pt-8 border-t border-zinc-100 dark:border-zinc-900">
+          <div><p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">+30</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Proyectos realizados</p></div>
+          <div><p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">9</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Disciplinas creativas</p></div>
+          <div><p class="font-display font-bold text-3xl text-zinc-900 dark:text-white">5 años</p><p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Diseñando con identidad</p></div>
+        </div>
+      </div>
+
+      <div class="reveal d2 flex justify-center md:justify-end">
+        <div class="relative w-72 h-72 md:w-80 md:h-80 lg:w-96 lg:h-96">
+          <div class="pf w-full h-full rounded-3xl">
+            <img src="fotos/logo-ser.png" alt="Lucía Serrano — Diseño de identidad visual" loading="eager">
+          </div>
+          <div class="absolute -bottom-4 -left-4 bg-accent text-white font-display font-bold text-sm px-4 py-2.5 rounded-2xl shadow-lg">Diseñar desde lo que somos</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section class="py-24 overflow-hidden bg-[#fff8f4]">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="type-sans text-xs text-accent mb-8">Manifiesto de marca</p>
+    <div class="space-y-1 leading-none">
+      <p class="font-display font-bold text-6xl sm:text-8xl lg:text-[9rem]">Pensar.</p>
+      <p class="type-italic text-6xl sm:text-8xl lg:text-[9rem] text-accent text-center">Sentir.</p>
+      <p class="font-display font-bold type-outline text-6xl sm:text-8xl lg:text-[9rem] text-right">Comunicar.</p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8 mt-14 pt-8 border-t border-accent/20"><p class="font-display text-2xl md:text-3xl leading-snug">SER es mi firma y también mi manera de plantear cada encargo.</p><p class="font-body text-sm leading-7 text-zinc-500 max-w-lg">Me gusta mezclar una tipografía editorial con otra más sencilla: una define el tono y la otra deja respirar la información.</p></div>
+  </div>
+</section>
+
+<div class="ticker py-4"><div class="ticker-track"><span class="type-sans text-xs px-8">Identidad ✦ Packaging ✦ Editorial ✦ Ilustración ✦ Eventos ✦ Rediseño ✦&nbsp;</span><span class="type-sans text-xs px-8">Identidad ✦ Packaging ✦ Editorial ✦ Ilustración ✦ Eventos ✦ Rediseño ✦&nbsp;</span></div></div>
+
+<section class="visual-statement" aria-label="Proyecto destacado de SER">
+  <img src="fotos/disney-entrada.jpg" alt="Aplicación gráfica de uno de los proyectos de SER" loading="lazy">
+  <div class="visual-statement-shade"></div>
+  <div class="visual-statement-copy">
+    <p class="type-sans text-xs">Diseño aplicado · SER</p>
+    <h2 class="font-display font-bold">Una identidad<br><span class="type-italic">también se vive.</span></h2>
+    <a href="#work">Descubrir los proyectos →</a>
+  </div>
+</section>
+
+
+<section id="services" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-14">
+      <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Qué hago</p>
+      <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white">Servicios</h2>
+    </div>
+    <div class="services-grid">
+
+      <article class="service-line"><span>01</span><h3>Identidad corporativa</h3><p>Logotipos, sistemas visuales, paletas cromáticas y aplicaciones de marca con personalidad.</p></article>
+      <article class="service-line"><span>02</span><h3>Packaging</h3><p>Envases, cajas y etiquetas que conectan el producto con el consumidor desde el primer vistazo.</p></article>
+      <article class="service-line"><span>03</span><h3>Diseño editorial</h3><p>Portadas, revistas y publicaciones donde la tipografía y la composición cuentan una historia.</p></article>
+
+      <article class="service-line"><span>04</span><h3>Ilustración</h3><p>Ilustración editorial, infantil, narrativa y creación de universos visuales.</p></article>
+      <article class="service-line"><span>05</span><h3>Dirección de arte</h3><p>Concepto, estilismo y fotografía para campañas y proyectos culturales.</p></article>
+      <article class="service-line"><span>06</span><h3>Diseño web</h3><p>Portfolios y páginas de marca con estructura clara, identidad propia y diseño adaptable.</p></article>
+      <article class="service-line"><span>07</span><h3>Cartelería</h3><p>Campañas gráficas, comunicación para eventos y piezas promocionales.</p></article>
+      <article class="service-line"><span>08</span><h3>Contenido para redes</h3><p>Sistemas de plantillas, lanzamientos y piezas digitales que mantienen la voz de marca.</p></article>
+      <article class="service-line"><span>09</span><h3>Fotografía creativa</h3><p>Producción visual y retoque para moda, producto y comunicación editorial.</p></article>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="work" class="project-atlas py-16" x-data="{area:'packaging'}">
+  <div class="max-w-7xl mx-auto px-6">
+    <header class="atlas-head">
+      <div><p class="type-sans text-xs text-accent">Archivo visual</p><h2 class="font-display font-bold">Proyectos por disciplina</h2></div>
+      <p>Una selección de proyectos de packaging, editorial, ilustración, personajes y dirección de arte.</p>
+    </header>
+    <nav class="keyword-nav" aria-label="Filtrar proyectos">
+      <button @click="area='packaging'" :class="area==='packaging'?'active':''">Packaging</button>
+      <button @click="area='editorial'" :class="area==='editorial'?'active':''">Editorial</button>
+      <button @click="area='ilustracion'" :class="area==='ilustracion'?'active':''">Ilustración</button>
+      <button @click="area='comic'" :class="area==='comic'?'active':''">Cómic y personajes</button>
+      <button @click="area='moda'" :class="area==='moda'?'active':''">Moda</button>
+    </nav>
+
+    <div class="discipline" x-show="area==='packaging'" x-transition>
+      <header><span>01</span><div><h3>Packaging</h3><p>Etiquetas, botellas y cajas convertidas en una familia visual.</p></div></header>
+      <div class="pack-groups">
+        <section class="pack-group"><h4>Botellas</h4><div class="pack-row wine-row">
+          <figure class="bottle-card"><img src="fotos/vino-tinto.png" alt="Botella de vino tinto Under Pressure"><figcaption>Under Pressure · vino tinto</figcaption></figure>
+          <figure class="bottle-card"><img src="fotos/vino-blanco.png" alt="Botella de vino blanco"><figcaption>18º Grados · vino blanco</figcaption></figure>
+        </div></section>
+        <section class="pack-group"><h4>Cajas</h4><div class="pack-row">
+          <figure class="box-photo"><img src="fotos/caja-melon18.png" alt="Caja de melones 18º Grados"><figcaption>18º Grados · caja de melón</figcaption></figure>
+          <figure class="box-photo"><img src="fotos/caja-sandia18.jpg" alt="Caja de sandías 18º Grados"><figcaption>18º Grados · caja de sandía</figcaption></figure>
+          <figure class="box-photo"><img src="fotos/caja-elkrack.png" alt="Caja de melones El Krack"><figcaption>El Krack · caja de melón</figcaption></figure>
+        </div></section>
+        <section class="pack-group"><h4>Sellos y etiquetas</h4><div class="pack-row">
+          <figure class="label-card"><img src="fotos/etiqueta-melon.png" alt="Etiqueta para melón 18º Grados"><figcaption>Sello · melón</figcaption></figure>
+          <figure class="label-card"><img src="fotos/etiqueta-sandia.png" alt="Etiqueta para sandía 18º Grados"><figcaption>Sello · sandía</figcaption></figure>
+          <figure class="label-card"><img src="fotos/etiqueta-el-krack.png" alt="Etiqueta El Krack"><figcaption>Sello · El Krack</figcaption></figure>
+        </div></section>
+      </div>
+    </div>
+
+    <div class="discipline" x-show="area==='editorial'" x-transition>
+      <header><span>02</span><div><h3>Editorial</h3><p>Revistas, cubiertas y maquetación donde la tipografía organiza el relato.</p></div></header>
+      <div class="editorial-grid">
+        <figure><img src="fotos/librostipografia.png" alt="Colección de cubiertas tipográficas"><figcaption>Colección Borges · cubiertas</figcaption></figure>
+        <figure class="tall"><img src="fotos/revista-interview.jpg" alt="Maquetación de revista Interview"><figcaption>Interview · dirección editorial</figcaption></figure>
+        <figure><img src="fotos/cuentos-infantiles.jpg" alt="Maquetación de cuentos infantiles"><figcaption>Álbum ilustrado infantil</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="discipline" x-show="area==='ilustracion'" x-transition>
+      <header><span>03</span><div><h3>Ilustración</h3><p>Escenas narrativas pensadas para publicaciones y cuentos infantiles.</p></div></header>
+      <div class="illustration-grid"><figure class="hero-art"><img src="fotos/ilustracionosos.png" alt="Ilustración infantil de osos en el Ártico"><figcaption>Historias del hielo · ilustración infantil</figcaption></figure><figure><img src="fotos/cuentos-infantiles.jpg" alt="Proyecto editorial de cuentos infantiles"><figcaption>Del boceto a la página</figcaption></figure></div>
+    </div>
+
+    <div class="discipline" x-show="area==='comic'" x-transition>
+      <header><span>04</span><div><h3>Cómic y personajes</h3><p>Diseño de personajes, giros de modelo y estudios de expresiones.</p></div></header>
+      <div class="comic-grid">
+        <figure class="span2"><img src="fotos/turnaroundrosaparks.png" alt="Turnaround del personaje Rosa Parks"><figcaption>Rosa Parks · turnaround</figcaption></figure>
+        <figure><img src="fotos/carasrosaparks.png" alt="Expresiones faciales de Rosa Parks"><figcaption>Rosa Parks · expresiones</figcaption></figure>
+        <figure><img src="fotos/caraspolicia.png" alt="Expresiones faciales del conductor"><figcaption>El conductor · expresiones</figcaption></figure>
+        <figure class="span2"><img src="fotos/turnaroundpolicia.png" alt="Turnaround del personaje conductor"><figcaption>El conductor · turnaround</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="discipline" x-show="area==='moda'" x-transition>
+      <header><span>05</span><div><h3>Moda y dirección de arte</h3><p>Diseño de prendas, estilismo y fotografía unidos en una campaña.</p></div></header>
+      <div class="fashion-grid">
+        <figure class="fashion-main"><img src="fotos/moda4.jpg" alt="Diseño de moda completo en azul y blanco"><figcaption>Save the Youth · look completo</figcaption></figure>
+        <figure><img src="fotos/moda2.jpg" alt="Detalle de prenda azul"><figcaption>Detalle y materialidad</figcaption></figure>
+        <figure><img src="fotos/moda3.jpg" alt="Retrato editorial de moda"><figcaption>Dirección de arte</figcaption></figure>
+        <figure class="fashion-portrait"><img src="fotos/moda1.jpg" alt="Campaña de moda Save the Youth"><figcaption>Save the Youth · campaña</figcaption></figure>
+        <figure><img src="fotos/moda5.jpg" alt="Fotografía de moda en blanco y negro"><figcaption>Editorial B/N</figcaption></figure>
+        <figure><img src="fotos/moda7.jpg" alt="Retrato con gafas azules"><figcaption>Retrato de campaña</figcaption></figure>
+        <figure><img src="fotos/moda6.jpg" alt="Fotografía experimental en blanco y negro"><figcaption>Serie Salida</figcaption></figure>
+        <figure><img src="fotos/moda8.jpg" alt="Espalda de prenda Save the Youth"><figcaption>Aplicación tipográfica</figcaption></figure>
+      </div>
+    </div>
+    <dialog id="project-dialog" class="project-dialog">
+      <button type="button" class="dialog-close" aria-label="Cerrar">×</button>
+      <div class="dialog-layout"><div class="dialog-image"><img src="" alt=""></div><article><p class="type-sans text-xs text-accent">Ficha de proyecto</p><h3 class="font-display font-bold"></h3><p class="dialog-description"></p><div class="dialog-meta"><span>Dirección de arte</span><span>Diseño gráfico</span><span>Proyecto SER</span></div><a class="dialog-page-link" href="ficha.html" target="_blank" rel="noopener">Abrir proyecto en otra pestaña ↗</a></article></div>
+    </dialog>
+  </div>
+</section>
+
+
+<section id="about" class="py-24 bg-zinc-50 dark:bg-zinc-900/40">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <div class="reveal order-2 md:order-1">
+        <div class="pf w-full aspect-square max-w-sm mx-auto rounded-3xl">
+          <img src="fotos/logo-ser.png" alt="Logotipo de SER, estudio de Lucía Serrano" loading="lazy">
+        </div>
+      </div>
+
+      <div class="order-1 md:order-2">
+        <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Sobre mí</p>
+        <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-zinc-900 dark:text-white leading-tight mb-6">Hola, soy<br>Lucía Serrano</h2>
+        <p class="reveal d2 text-zinc-500 dark:text-zinc-400 leading-relaxed mb-4">
+          SER nace como una forma de entender el diseño desde lo esencial: comunicar quién eres, qué quieres transmitir y cómo quieres que te recuerden.
+        </p>
+        <p class="reveal d3 text-zinc-500 dark:text-zinc-400 leading-relaxed mb-8">
+          Trabajo desde el diseño gráfico y la dirección visual para que cada proyecto encuentre un lenguaje propio.
+        </p>
+        <div class="reveal d4">
+          <p class="text-xs font-medium text-zinc-500 dark:text-zinc-400 uppercase tracking-widest mb-3">Especialidades y herramientas</p>
+          <ul class="flex flex-wrap gap-2 list-none p-0 m-0" aria-label="Especialidades y herramientas">
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Identidad visual</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Packaging</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Diseño editorial</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Ilustración</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Diseño para eventos</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Rediseño</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Adobe Illustrator</li>
+            <li class="stag text-sm bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 px-3.5 py-1.5 rounded-full hover:border-accent">Adobe InDesign</li>
+          </ul>
+          <a href="ser-identidad.html" class="ser-identity-link">Descubrir la identidad de SER ↗</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<section id="proceso" class="creative-process py-24 relative overflow-hidden">
+  <div class="absolute top-10 right-0 w-72 h-72 bg-white/50 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="absolute bottom-0 left-0 w-56 h-56 bg-accent/10 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+  <div class="max-w-6xl mx-auto px-6 relative z-10">
+    <p class="reveal type-sans text-xs text-accent">Cómo trabajo</p>
+    <div class="reveal d1 process-intro"><h2 class="font-display font-bold">De una idea suelta<br><span class="type-italic">a una propuesta final.</span></h2><p>No trabajo todos los proyectos igual. Este es el recorrido que suelo seguir para no perder de vista el encargo.</p></div>
+    <ol class="process-list">
+      <li class="reveal d1">
+        <span class="step-num">01</span>
+        <div class="process-step-body">
+          <span class="process-step-icon" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg></span>
+          <div><h3>Escuchar</h3><p>Entender el contexto, las necesidades y aquello que hace único al proyecto.</p></div>
+        </div>
+      </li>
+      <li class="reveal d2">
+        <span class="step-num">02</span>
+        <div class="process-step-body">
+          <span class="process-step-icon" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7" stroke-width="2"/><path stroke-linecap="round" stroke-width="2" d="M21 21l-4.35-4.35"/></svg></span>
+          <div><h3>Investigar</h3><p>Buscar referencias, definir palabras clave y detectar oportunidades visuales.</p></div>
+        </div>
+      </li>
+      <li class="reveal d3">
+        <span class="step-num">03</span>
+        <div class="process-step-body">
+          <span class="process-step-icon" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-linejoin="round" stroke-width="2" d="M14.5 9.5l-2 5-5 2 2-5z"/></svg></span>
+          <div><h3>Explorar</h3><p>Bocetar sin miedo, probar tipografías, composiciones, materiales y narrativas.</p></div>
+        </div>
+      </li>
+      <li class="reveal d4">
+        <span class="step-num">04</span>
+        <div class="process-step-body">
+          <span class="process-step-icon" aria-hidden="true"><svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3l9 5-9 5-9-5 9-5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 13l9 5 9-5"/></svg></span>
+          <div><h3>Construir</h3><p>Desarrollar la dirección elegida y preparar las piezas que necesita el proyecto.</p></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="cuestionario" class="py-24">
+  <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-[.8fr_1.2fr] gap-12"><div><p class="text-xs uppercase tracking-widest text-accent font-bold mb-3">Cuestionario creativo</p><h2 class="font-display text-4xl md:text-6xl font-bold leading-none">¿Qué necesita tu proyecto?</h2><p class="text-zinc-500 leading-7 mt-6">Responde unas preguntas sencillas. Al enviar se abrirá un correo dirigido a SER con toda la información.</p><div class="flex flex-wrap gap-3 mt-8"><a class="social-pill" href="mailto:ser.diseno@gmail.com">✉ Email</a><a class="social-pill" href="https://www.instagram.com/luuserrano15/" target="_blank" rel="noopener noreferrer">◎ Instagram</a></div></div>
+  <form action="mailto:ser.diseno@gmail.com" method="post" enctype="text/plain" class="bg-white rounded-[2.5rem] p-8 md:p-10 shadow-xl border border-accent/15"><p class="font-display text-2xl font-bold mb-5">Elige un servicio</p><div class="grid sm:grid-cols-2 gap-3"><label class="question-card border-2 border-zinc-100 rounded-2xl p-4 cursor-pointer"><input type="radio" name="servicio" value="Identidad corporativa" checked> <span class="ml-2 font-semibold">Identidad corporativa</span></label><label class="question-card border-2 border-zinc-100 rounded-2xl p-4 cursor-pointer"><input type="radio" name="servicio" value="Packaging"> <span class="ml-2 font-semibold">Packaging</span></label><label class="question-card border-2 border-zinc-100 rounded-2xl p-4 cursor-pointer"><input type="radio" name="servicio" value="Editorial"> <span class="ml-2 font-semibold">Diseño editorial</span></label><label class="question-card border-2 border-zinc-100 rounded-2xl p-4 cursor-pointer"><input type="radio" name="servicio" value="Ilustración"> <span class="ml-2 font-semibold">Ilustración</span></label></div><div class="grid sm:grid-cols-2 gap-4 mt-6"><input required name="nombre" placeholder="Tu nombre" class="bg-[#fff8f4] border border-accent/20 rounded-xl p-4"><input required type="email" name="email" placeholder="Tu email" class="bg-[#fff8f4] border border-accent/20 rounded-xl p-4"></div><textarea required name="idea" rows="5" placeholder="Cuéntame tu idea, para quién es y qué te gustaría conseguir..." class="w-full mt-4 bg-[#fff8f4] border border-accent/20 rounded-xl p-4"></textarea><select name="plazo" class="w-full mt-4 bg-[#fff8f4] border border-accent/20 rounded-xl p-4"><option>Sin fecha cerrada</option><option>Menos de un mes</option><option>Entre uno y tres meses</option></select><button class="w-full mt-5 bg-accent text-white rounded-full py-4 font-semibold">Preparar consulta →</button></form></div>
+</section>
+
+
+<section id="contact" class="py-24">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="bg-zinc-900 dark:bg-zinc-800 rounded-3xl p-10 md:p-16 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute bottom-0 left-0 w-40 h-40 bg-accent/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+      <div class="relative z-10 grid md:grid-cols-2 gap-12 items-start">
+
+        <div>
+          <p class="reveal text-xs font-medium text-accent tracking-widest uppercase mb-3">Contacta conmigo</p>
+          <h2 class="reveal d1 font-display font-bold text-4xl md:text-5xl text-white leading-tight mb-5">Hablemos<br>del proyecto</h2>
+          <p class="reveal d2 text-zinc-400 leading-relaxed mb-8">Si tienes una idea o una marca que necesita encontrar su identidad visual, puedes escribirme y contarme el proyecto.</p>
+
+          <div class="reveal d3 flex flex-col gap-4">
+            <a href="mailto:ser.diseno@gmail.com" class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+              <span class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </span>
+              <span class="text-sm">ser.diseno@gmail.com</span>
+            </a>
+            <a href="https://www.instagram.com/luuserrano15/" rel="noopener noreferrer" target="_blank" class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+              <span class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="text-sm">@luuserrano15</span>
+            </a>
+            <a href="ser-identidad.html" class="group flex items-center gap-3 text-zinc-400 hover:text-white transition-colors">
+              <span class="w-9 h-9 flex items-center justify-center bg-zinc-800 rounded-lg group-hover:bg-accent/20 transition-colors shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.2H22l-6 4.6 2.4 7.2L12 16.4 5.6 21l2.4-7.2-6-4.6h7.6z"/></svg>
+              </span>
+              <span class="text-sm">Conoce la identidad SER</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal d2">
+          <form action="mailto:ser.diseno@gmail.com" method="post" enctype="text/plain">
+            <div class="flex flex-col gap-4">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="fname" class="block text-xs font-medium text-zinc-400 mb-1.5">Nombre <span aria-hidden="true">*</span></label>
+                  <input type="text" id="fname" name="nombre" placeholder="Tu nombre" required autocomplete="name"
+                    class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                </div>
+                <div>
+                  <label for="femail" class="block text-xs font-medium text-zinc-400 mb-1.5">Email <span aria-hidden="true">*</span></label>
+                  <input type="email" id="femail" name="email" placeholder="tu@email.com" required autocomplete="email"
+                    class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+                </div>
+              </div>
+              <div>
+                <label for="fsubject" class="block text-xs font-medium text-zinc-400 mb-1.5">Asunto</label>
+                <input type="text" id="fsubject" name="asunto" placeholder="Sobre qué quieres hablar"
+                  class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors">
+              </div>
+              <div>
+                <label for="fmessage" class="block text-xs font-medium text-zinc-400 mb-1.5">Mensaje <span aria-hidden="true">*</span></label>
+                <textarea id="fmessage" name="mensaje" rows="4" placeholder="Cuéntame tu proyecto..." required
+                  class="w-full bg-zinc-800 border border-zinc-700 text-white text-sm rounded-xl px-4 py-3 placeholder-zinc-600 focus:outline-none focus:border-accent transition-colors resize-none"></textarea>
+              </div>
+              <button type="submit" class="shimmer w-full bg-accent text-white font-display font-bold text-sm py-3.5 rounded-xl hover:bg-accent-light transition-colors">
+                Enviar mensaje →
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="border-t border-zinc-100 dark:border-zinc-900">
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-zinc-400">© <span id="yr"></span> Lucía Serrano. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+function portfolio() {
+  return {
+    menuOpen: false,
+    headerCompact: false,
+    currentSection: 'hero',
+
+    init() {
+      window.addEventListener('scroll', () => {
+        this.headerCompact = window.scrollY > 20;
+        this.updateSection();
+      }, { passive: true });
+
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    },
+
+    updateSection() {
+      const atBottom = (window.innerHeight + window.scrollY) >= document.body.scrollHeight - 60;
+      if (atBottom) { this.currentSection = 'contact'; return; }
+      const ids = ['contact','proceso','about','work','services','hero'];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && window.scrollY >= el.offsetTop - 130) { this.currentSection = id; return; }
+      }
+    }
+  }
+}
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var dialog = document.getElementById('project-dialog');
+  if (!dialog) return;
+  var dialogImage = dialog.querySelector('.dialog-image img');
+  var dialogTitle = dialog.querySelector('h3');
+  var dialogText = dialog.querySelector('.dialog-description');
+  var pageLink = dialog.querySelector('.dialog-page-link');
+
+  document.querySelectorAll('.discipline figure').forEach(function (card) {
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('role', 'button');
+    card.setAttribute('aria-label', 'Abrir ficha de ' + card.querySelector('figcaption').textContent);
+    function openProject() {
+      var image = card.querySelector('img');
+      var caption = card.querySelector('figcaption').textContent;
+      dialogImage.src = image.src;
+      dialogImage.alt = image.alt;
+      dialogTitle.textContent = caption;
+      dialogText.textContent = image.alt + '. Aquí se puede ver la pieza completa y algunos detalles de su aplicación.';
+      pageLink.href = 'ficha.html?img=' + encodeURIComponent(image.getAttribute('src')) + '&title=' + encodeURIComponent(caption) + '&text=' + encodeURIComponent(image.alt);
+      dialog.showModal();
+    }
+    card.addEventListener('click', openProject);
+    card.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProject(); }
+    });
+  });
+  dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (event) { if (event.target === dialog) dialog.close(); });
+});
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Lucía Serrano",
+  "jobTitle": "Diseñadora gráfica",
+  "email": "mailto:ser.diseno@gmail.com",
+  "sameAs": ["https://www.instagram.com/luuserrano15/"],
+  "knowsAbout": ["Identidad visual", "Packaging", "Diseño editorial", "Ilustración", "Dirección de arte"]
+}
+</script>
+
+</body>
+</html>

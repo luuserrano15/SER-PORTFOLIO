@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha de proyecto del archivo de SER — diseño gráfico e identidad visual de Lucía Serrano.">
+  <meta name="theme-color" content="#f56758">
+  <link rel="icon" href="fotos/isotipo-ser.png" type="image/png">
+  <title>Proyecto del archivo · SER — Lucía Serrano</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/ser.css">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#fff8f4;color:#4b2d2a;font-family:Poppins,sans-serif}.case-nav{height:68px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f5675840}.case-nav img{height:42px;width:auto}.case-nav a{color:inherit;text-decoration:none;font-size:.78rem;font-weight:700}.case-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,.55fr);min-height:calc(100vh - 68px)}.case-art{background:#ffe6df;padding:3vw;display:flex;align-items:center;justify-content:center}.case-art img{display:block;width:100%;height:calc(100vh - 12vw);min-height:480px;object-fit:contain;background:#fff;border-radius:24px;box-shadow:0 18px 55px #6d2e2920}.case-copy{padding:7vw 5vw;align-self:center}.eyebrow{color:#f56758;text-transform:uppercase;letter-spacing:.2em;font-size:.68rem;font-weight:800}.case-copy h1{font:700 clamp(3rem,5.5vw,6rem)/.9 'Playfair Display',serif;margin:.25em 0}.case-copy>p{font-size:.95rem;line-height:1.8}.facts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}.facts div{border-top:1px solid #f5675850;padding-top:.75rem}.facts small{display:block;color:#f56758;text-transform:uppercase;letter-spacing:.12em;font-size:.62rem}.facts strong{display:block;margin-top:.3rem}.back{display:inline-block;margin-top:1rem;background:#f56758;color:white!important;text-decoration:none;border-radius:999px;padding:.9rem 1.25rem;font-size:.78rem;font-weight:800}@media(max-width:800px){.case-wrap{grid-template-columns:1fr}.case-art{padding:1rem}.case-art img{height:58vh;min-height:0}.case-copy{padding:3rem 1.5rem}}
+  </style>
+</head>
+<body>
+  <nav class="case-nav"><a href="index.html#work"><img src="fotos/isotipo-ser.png" alt="SER"></a><a href="index.html#work">← Volver a los proyectos</a></nav>
+  <main class="case-wrap">
+    <figure class="case-art"><img id="case-image" src="fotos/caja-melon18.png" alt="Proyecto SER"></figure>
+    <article class="case-copy">
+      <p class="eyebrow">Proyecto seleccionado · SER</p>
+      <h1 id="case-title">Diseño con identidad</h1>
+      <p id="case-text">Una de las piezas seleccionadas del archivo de SER.</p>
+      <div class="facts"><div><small>Disciplina</small><strong>Diseño gráfico</strong></div><div><small>Enfoque</small><strong>Diseño y dirección de arte</strong></div><div><small>Autora</small><strong>Lucía Serrano</strong></div><div><small>Estudio</small><strong>SER</strong></div></div>
+      <p>En esta pieza trabajé sobre todo la relación entre imagen, color y tipografía, teniendo en cuenta el formato en el que iba a utilizarse.</p>
+      <a class="back" href="index.html#work">Ver otros proyectos</a>
+    </article>
+  </main>
+  <script>
+    var params = new URLSearchParams(location.search);
+    var image = params.get('img');
+    var title = params.get('title');
+    var text = params.get('text');
+    if (image && image.indexOf('fotos/') === 0) document.getElementById('case-image').src = image;
+    if (text) document.getElementById('case-image').alt = text;
+    if (title) { document.getElementById('case-title').textContent = title; document.title = title + ' · SER'; }
+    if (text) document.getElementById('case-text').textContent = text + '. La composición está pensada para este formato concreto.';
+  </script>
+</body>
+</html>
